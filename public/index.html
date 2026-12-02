@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c16"><title>ARA 50 — Event Console</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><img src="/logo.png" alt="ARA 50"><span><b>ARA 50</b><small>EVENT CONSOLE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview"><span class="navicon">◫</span> Visão geral</a>
+      <a class="nav" href="#events"><span class="navicon">↗</span> Eventos <span class="navcount" id="navTotal">0</span></a>
+      <a class="nav" href="#dead"><span class="navicon">◉</span> Dead-letter <span class="navcount red" id="navDead">0</span></a>
+      <div class="sidebar-bottom"><div class="side-label">SEGURANÇA</div><div class="secure"><span class="green-dot"></span><div><b>HMAC ativo</b><small>SHA-256 · raw body</small></div></div><div class="secure"><span class="green-dot"></span><div><b>Idempotência</b><small>Persistida em SQLite</small></div></div><div class="sidebar-foot">ARA 50 <span>v1.0.0</span></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-right"><span class="live"><i></i> SISTEMA OPERACIONAL</span><button class="icon-button" id="settingsBtn" aria-label="Configurações">⚙</button><div class="avatar">50</div></div></header>
+      <section class="content" id="overview">
+        <div class="heading"><div><div class="eyebrow">EVENT-DRIVEN INFRASTRUCTURE</div><h1>Event console<span class="period">.</span></h1><p>Receba, valide e entregue eventos com confiança.</p></div><button class="primary" id="sendSample"><span>＋</span> Enviar evento de teste</button></div>
+        <div class="status-banner"><div class="status-mark">✓</div><div><b>Todos os sistemas operacionais</b><small>Assinatura, fila persistente e worker monitorados em tempo real.</small></div><div class="banner-right"><span class="pulse"></span> LIVE</div></div>
+        <div class="metrics">
+          <article class="metric"><div class="metric-top"><span>EVENTOS RECEBIDOS</span><span class="metric-icon blue">↘</span></div><div class="metric-value" id="total">0</div><div class="metric-foot">desde o início do serviço</div></article>
+          <article class="metric"><div class="metric-top"><span>ENTREGUES</span><span class="metric-icon green">✓</span></div><div class="metric-value" id="delivered">0</div><div class="metric-foot"><span class="good">●</span> concluídos com sucesso</div></article>
+          <article class="metric"><div class="metric-top"><span>NA FILA</span><span class="metric-icon amber">◷</span></div><div class="metric-value" id="pending">0</div><div class="metric-foot">aguardando processamento</div></article>
+          <article class="metric"><div class="metric-top"><span>DEAD-LETTER</span><span class="metric-icon red">!</span></div><div class="metric-value" id="deadCount">0</div><div class="metric-foot">falhas após todas as tentativas</div></article>
+        </div>
+        <div class="grid">
+          <section class="panel wide" id="events"><div class="panel-head"><div><h2>Fluxo de eventos</h2><p>Atividade recente da fila</p></div><div class="filters"><select id="filter"><option value="">Todos os estados</option><option value="pending">Na fila</option><option value="delivered">Entregues</option><option value="dead_letter">Dead-letter</option></select><button id="refresh" class="refresh">↻</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>EVENTO</th><th>ORIGEM</th><th>STATUS</th><th>TENTATIVAS</th><th>RECEBIDO</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Nenhum evento recebido ainda.<br><small>Envie um evento de teste para começar.</small></td></tr></tbody></table></div>
+            <div class="table-foot"><span id="showing">Mostrando 0 eventos</span><span>Atualização automática <span class="green-text">●</span></span></div>
+          </section>
+          <section class="panel pipeline"><div class="panel-head"><div><h2>Pipeline</h2><p>Proteção em cada etapa</p></div><span class="live-mini"><i></i> LIVE</span></div>
+            <div class="steps"><div class="step"><div class="step-icon blue">⌘</div><div class="step-text"><b>Webhook recebido</b><small>POST /webhooks/:source</small></div><span class="step-check">✓</span></div><div class="connector"></div><div class="step"><div class="step-icon purple">⌁</div><div class="step-text"><b>Assinatura HMAC</b><small>SHA-256 · timing-safe</small></div><span class="step-check">✓</span></div><div class="connector"></div><div class="step"><div class="step-icon amber">⛓</div><div class="step-text"><b>Idempotência</b><small>Chave única por origem</small></div><span class="step-check">✓</span></div><div class="connector"></div><div class="step"><div class="step-icon green">⇢</div><div class="step-text"><b>Fila & entrega</b><small id="deliveryMode">Worker aguardando destino</small></div><span class="step-check">✓</span></div></div>
+            <div class="pipeline-foot"><span>POLÍTICA DE RETENTATIVA</span><b id="retryPolicy">5 tentativas · exponential backoff</b></div>
+          </section>
+        </div>
+        <footer>ARA 50 <span>·</span> Processamento confiável de eventos <span class="footer-right">SQLite WAL <span>·</span> HMAC-SHA256</span></footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="tokenDialog"><form method="dialog" class="dialog-card"><button class="close" aria-label="Fechar">×</button><div class="eyebrow">ACESSO SEGURO</div><h2>Token administrativo</h2><p>Insira o token configurado no servidor para consultar os eventos.</p><label for="token">ADMIN_TOKEN</label><input id="token" type="password" placeholder="Cole seu token" autocomplete="off"><div class="dialog-actions"><button class="secondary close-action">Cancelar</button><button class="primary" id="saveToken">Conectar</button></div></form></dialog>
+  <div class="toast" id="toast"></div><script src="/app.js"></script>
+</body></html>

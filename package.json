@@ -1,0 +1,10 @@
+{
+  "name": "ara-50-webhook-processor",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Assinatura HMAC, idempotência, fila persistente e dead-letter para webhooks.",
+  "type": "module",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js" },
+  "license": "MIT"
+}

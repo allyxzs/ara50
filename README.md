@@ -143,6 +143,14 @@ data/               Banco SQLite criado na primeira execução
 Dockerfile          Imagem Node.js com volume persistente para o banco
 ```
 
+## Testes
+
+```bash
+npm test
+```
+
+A suíte (`tests/guards.test.mjs`, Node test runner, sem subir o servidor nem usar segredos reais) exercita as guardas puras: assinatura HMAC válida/adulterada/ausente, timestamp assinado dentro e fora da tolerância, token administrativo exato, persistência apenas de cabeçalhos permitidos com teto de 500 caracteres e invariantes da fila (unicidade origem+chave, estados, backoff com teto, timeout de entrega e limite de corpo). CI: o workflow ainda precisa ser adicionado manualmente pela interface do GitHub.
+
 ## Licença
 
 Distribuído sob a licença [MIT](LICENSE).

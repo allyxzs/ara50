@@ -4,7 +4,13 @@
   "private": false,
   "description": "Assinatura HMAC, idempotência, fila persistente e dead-letter para webhooks.",
   "type": "module",
-  "engines": { "node": ">=22.5.0" },
-  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js" },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.mjs"
+  },
   "license": "MIT"
 }
